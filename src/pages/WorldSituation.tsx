@@ -93,34 +93,40 @@ export function WorldSituation() {
         <h2 className="font-display text-xl font-semibold">{t("mapSection.title")}</h2>
         <p className="text-sm text-ink-muted">{t("mapSection.description")}</p>
         <div className="rounded-lg border border-border bg-surface/40 p-4">
-          <WorldMap
-            size="responsive"
-            data={mapData}
-            color={COLORS.amber}
-            backgroundColor="transparent"
-            borderColor={COLORS.ink}
-            tooltipBgColor={COLORS.surface}
-            tooltipTextColor={COLORS.paper}
-            valueSuffix="%"
-            styleFunction={(context) => ({
-              fill:
-                context.countryValue === undefined
-                  ? COLORS.surface
-                  : amberSequential(
-                      (context.countryValue - context.minValue) /
-                        (context.maxValue - context.minValue || 1),
-                    ),
-              stroke: COLORS.ink,
-              strokeWidth: 0.5,
-              cursor: context.countryValue === undefined ? "default" : "pointer",
-            })}
-            onClickFunction={(context) => {
-              const countryId = countryIdByAlpha2.get(context.countryCode.toUpperCase());
-              if (context.countryValue !== undefined && countryId) {
-                navigate(`/pais/${slugify(countryId)}`);
-              }
-            }}
-          />
+          {/* The map takes the width of its container and is always 3/4 as tall, so its height
+              is limited through the width: what is left of the screen below the header, minus
+              the padding (2rem) and the border (2px) of this card. On a screen so short that
+              the countries could not be told apart, it stops shrinking at 16rem. */}
+          <div className="mx-auto max-w-[max(16rem,calc((100svh-var(--header-height,0px)-2rem-2px)*4/3))]">
+            <WorldMap
+              size="responsive"
+              data={mapData}
+              color={COLORS.amber}
+              backgroundColor="transparent"
+              borderColor={COLORS.ink}
+              tooltipBgColor={COLORS.surface}
+              tooltipTextColor={COLORS.paper}
+              valueSuffix="%"
+              styleFunction={(context) => ({
+                fill:
+                  context.countryValue === undefined
+                    ? COLORS.surface
+                    : amberSequential(
+                        (context.countryValue - context.minValue) /
+                          (context.maxValue - context.minValue || 1),
+                      ),
+                stroke: COLORS.ink,
+                strokeWidth: 0.5,
+                cursor: context.countryValue === undefined ? "default" : "pointer",
+              })}
+              onClickFunction={(context) => {
+                const countryId = countryIdByAlpha2.get(context.countryCode.toUpperCase());
+                if (context.countryValue !== undefined && countryId) {
+                  navigate(`/pais/${slugify(countryId)}`);
+                }
+              }}
+            />
+          </div>
         </div>
       </section>
 

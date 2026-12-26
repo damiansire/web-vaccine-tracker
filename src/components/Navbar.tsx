@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "wouter";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -6,6 +7,19 @@ import { cn } from "@/lib/utils";
 export function Navbar() {
   const { t } = useTranslation();
   const [location] = useLocation();
+  const headerRef = useRef<HTMLElement>(null);
+
+  // The header stays on screen, and its height depends on how many rows its content needs
+  // at this width and in this language. Whatever has to fit below it reads the height here.
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const observer = new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`);
+    });
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   const links = [
     { href: "/", label: t("nav.worldSituation") },
@@ -15,7 +29,7 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-20 border-b border-border bg-ink/85 backdrop-blur">
+    <header ref={headerRef} className="sticky top-0 z-20 border-b border-border bg-ink/85 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-3">
           <Link href="/" className="font-display text-lg font-semibold text-foreground">
