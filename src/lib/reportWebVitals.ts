@@ -1,4 +1,4 @@
-import { onCLS, onFCP, onINP, onLCP, onTTFB, type Metric } from "web-vitals";
+import type { Metric } from "web-vitals";
 
 /** Sin backend propio (dataset estático, sin API) todavía no hay a dónde
  * mandar estos valores — loguear a consola es el punto de integración real
@@ -8,10 +8,18 @@ function onReport(metric: Metric): void {
   console.info(`[web-vitals] ${metric.name}=${metric.value.toFixed(2)} (rating: ${metric.rating})`);
 }
 
+// Loaded with import(), outside the entry chunk: measuring is not needed to paint the
+// page, and the browser keeps the early entries for an observer that starts later.
 export function reportWebVitals(): void {
-  onCLS(onReport);
-  onINP(onReport);
-  onLCP(onReport);
-  onFCP(onReport);
-  onTTFB(onReport);
+  import("web-vitals")
+    .then(({ onCLS, onFCP, onINP, onLCP, onTTFB }) => {
+      onCLS(onReport);
+      onINP(onReport);
+      onLCP(onReport);
+      onFCP(onReport);
+      onTTFB(onReport);
+    })
+    .catch((error: unknown) => {
+      console.error("[web-vitals] could not load the library:", error);
+    });
 }
