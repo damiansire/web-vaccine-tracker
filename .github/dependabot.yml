@@ -43,15 +43,22 @@ updates:
         update-types:
           - major
       # Without majors: one that cannot go in yet would hold back the rest.
+      # A package that fits two groups goes to the one with the most specific pattern, and
+      # a group without patterns beats a wildcard: with no '*' here, this group takes
+      # @tailwindcss/vite away from the one above.
       dev-dependencies:
         applies-to: version-updates
         dependency-type: development
+        patterns:
+          - '*'
         update-types:
           - minor
           - patch
       production-dependencies:
         applies-to: version-updates
         dependency-type: production
+        patterns:
+          - '*'
         update-types:
           - minor
           - patch
