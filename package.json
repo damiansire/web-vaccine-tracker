@@ -58,7 +58,7 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.4.0",
-    "jsdom": "^29.1.1",
+    "jsdom": "^31.3.0",
     "oxlint": "^1.99.0",
     "tailwindcss": "^4.3.2",
     "typescript": "~6.0.2",
