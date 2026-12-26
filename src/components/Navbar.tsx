@@ -26,8 +26,11 @@ export function Navbar() {
           </span>
         </div>
 
-        <div className="flex items-center gap-4">
-          <nav className="flex items-center gap-1">
+        {/* On a phone the links and the language switcher do not fit side by side: the
+            switcher goes up next to the name and the links get a row of their own, where
+            they wrap if a longer language or a bigger font needs it. */}
+        <div className="contents sm:flex sm:items-center sm:gap-4">
+          <nav className="order-last flex w-full flex-wrap items-center gap-0.5 sm:order-none sm:w-auto sm:gap-1">
             {links.map((link) => {
               const active = location === link.href;
               return (
@@ -35,7 +38,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+                    "rounded-md px-2 py-1.5 text-sm font-medium transition-colors sm:px-3",
                     active
                       ? "bg-surface-2 text-foreground"
                       : "text-muted-foreground hover:text-foreground",
