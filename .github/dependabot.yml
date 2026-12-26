@@ -1,0 +1,73 @@
+version: 2
+
+# Without this, updates and security fixes arrive only when somebody looks for them.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Majors come one per pull request, so with the default of 5 a few pending ones
+    # would block every other update.
+    open-pull-requests-limit: 10
+    groups:
+      # react-dom requires at least the react it was released with, and the types
+      # describe that same API.
+      react:
+        applies-to: version-updates
+        patterns:
+          - react
+          - react-dom
+          - '@types/react'
+          - '@types/react-dom'
+      # A major of react-i18next needs the major of i18next it was written for
+      # (react-i18next 18 requires i18next >= 27).
+      i18next:
+        applies-to: version-updates
+        patterns:
+          - i18next
+          - react-i18next
+          - i18next-resources-to-backend
+      # The Vite plugin pins the exact version of tailwindcss it compiles with.
+      tailwind:
+        applies-to: version-updates
+        patterns:
+          - tailwindcss
+          - '@tailwindcss/*'
+      # A major of vite does not install until the plugin accepts it. The minors go with
+      # the group of development dependencies below.
+      vite-major:
+        applies-to: version-updates
+        patterns:
+          - vite
+          - '@vitejs/*'
+        update-types:
+          - major
+      # Without majors: one that cannot go in yet would hold back the rest.
+      dev-dependencies:
+        applies-to: version-updates
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
+      production-dependencies:
+        applies-to: version-updates
+        dependency-type: production
+        update-types:
+          - minor
+          - patch
+      security:
+        applies-to: security-updates
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - '*'
