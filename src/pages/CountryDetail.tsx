@@ -186,7 +186,7 @@ export function CountryDetail({ params }: { params: { slug: string } }) {
                   href={url}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-sm text-amber underline decoration-hairline underline-offset-2 hover:text-amber-300"
+                  className="text-sm break-words text-amber underline decoration-hairline underline-offset-2 hover:text-amber-300"
                 >
                   {url}
                 </a>
