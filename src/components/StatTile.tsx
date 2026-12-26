@@ -11,7 +11,7 @@ interface StatTileProps {
 /** KPI chico: figura en mono tabular + etiqueta. Única forma de mostrar un
  * número destacado en toda la app — no inventar una variante por página. */
 export function StatTile({ label, value, hint, className }: StatTileProps) {
-  // On a phone the figure is sized from the width of its card. The longest one in the
+  // Where the card is narrow, the figure is sized from its width. The longest one in the
   // dataset (China's total doses, 13 characters of 0.6em) is 7.8em wide, so at 12cqi it
   // takes 94% of the room inside the padding. It does not depend on the figure itself: the
   // cards of a page have the same width, so they all get the same size.
@@ -23,7 +23,7 @@ export function StatTile({ label, value, hint, className }: StatTileProps) {
       )}
     >
       <span className="text-xs tracking-wide text-muted-foreground uppercase">{label}</span>
-      <span className="tabular text-[length:min(1.5rem,12cqi)] leading-none font-medium text-foreground sm:text-2xl">{value}</span>
+      <span className="tabular text-[length:min(1.5rem,12cqi)] leading-none font-medium text-foreground">{value}</span>
       {hint ? <span className="text-xs text-ink-muted">{hint}</span> : null}
     </div>
   );
